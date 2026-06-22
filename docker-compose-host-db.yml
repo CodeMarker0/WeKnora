@@ -34,7 +34,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.app
       args:
-        - APK_MIRROR_ARG=${APK_MIRROR_ARG:-}
+        - APK_MIRROR_ARG=${APK_MIRROR_ARG:-http://mirrors.ustc.edu.cn}
     container_name: WeKnora-app
     network_mode: host
     ports:
@@ -156,7 +156,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.docreader
       args:
-        - APT_MIRROR=${APT_MIRROR:-}
+        - APT_MIRROR=${APT_MIRROR:-http://mirrors.ustc.edu.cn}
     container_name: WeKnora-docreader
     network_mode: host
     # 注意：runtime 配置已移除，因为在 Windows 上没有 nvidia runtime

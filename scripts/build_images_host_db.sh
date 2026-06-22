@@ -591,6 +591,7 @@ build_app_image() {
         --build-arg VERSION_ARG="$VERSION" \
         --build-arg COMMIT_ID_ARG="$COMMIT_ID" \
         --build-arg BUILD_TIME_ARG="$BUILD_TIME" \
+        --build-arg APT_MIRROR=${APT_MIRROR:-http://mirrors.ustc.edu.cn} \
         --build-arg GO_VERSION_ARG="$GO_VERSION" \
         -f docker/Dockerfile.app \
         -t ${REGISTRY}/weknora-app:${IMAGE_VERSION} \
@@ -649,6 +650,7 @@ build_docreader_image() {
         --rm \
         --build-arg PLATFORM=$PLATFORM \
         --build-arg TARGETARCH=$TARGETARCH \
+        --build-arg APT_MIRROR=${APT_MIRROR:-http://mirrors.ustc.edu.cn} \
         -f docker/Dockerfile.docreader \
         -t ${REGISTRY}/weknora-docreader:${IMAGE_VERSION} \
         .
